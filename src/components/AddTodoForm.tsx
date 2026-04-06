@@ -1,8 +1,12 @@
 import { useState } from 'react';
 
-function AddTodoForm({ onAdd }) {
+interface AddTodoFormProps {
+    onAdd: (text: string) => void;
+}
+
+function AddTodoForm({ onAdd }: AddTodoFormProps) {
     const [text, setText] = useState('');
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (text.trim()) {
             onAdd(text.trim());

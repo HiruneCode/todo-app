@@ -1,4 +1,12 @@
-function TodoItem({ task, onToggle, onDelete }) {
+import type { Todo } from '../types';
+
+interface TodoItemProps {
+    task: Todo;
+    onToggle: (id: number) => void;
+    onDelete: (id: number) => void;
+}
+
+function TodoItem({ task, onToggle, onDelete }: TodoItemProps) {
     return (
         <li style={{
             display: 'flex',

@@ -2,23 +2,25 @@ import { useState, useEffect } from 'react';
 import AddTodoForm from './components/AddTodoForm';
 import TodoFilters from './components/TodoFilters';
 import TodoItem from './components/TodoItem';
+import type { FilterType, Todo } from './types';
 
 
 function App() {
   // Состояние для списка задач
-  const [todos, setTodos] = useState(() => {
+  const [todos, setTodos] = useState<Todo[]>(() => {
     // Загружаем сохраненные задачи из localStorage
     const saved = localStorage.getItem('todos');
     return saved ? JSON.parse(saved) : [];
   });
   // Состояние для текущего фильтра
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState<FilterType>('all');
   // Сохраняем задачи в localStorage при каждом изменении
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
+
   // Добавление новой задачи
-  const addTodo = (text) => {
+  const addTodo = (text: string) => {
     const newTodo = {
       id: Date.now(),
       text: text,
@@ -27,13 +29,13 @@ function App() {
     setTodos([...todos, newTodo]);
   };
   // Переключение статуса задачи
-  const toggleTodo = (id) => {
+  const toggleTodo = (id: number) => {
     setTodos(todos.map(todo =>
       todo.id === id ? { ...todo, completed: !todo.completed } : todo
     ));
   };
   // Удаление задачи
-  const deleteTodo = (id) => {
+  const deleteTodo = (id: number) => {
     setTodos(todos.filter(todo => todo.id !== id));
   };
   // Фильтрация задач

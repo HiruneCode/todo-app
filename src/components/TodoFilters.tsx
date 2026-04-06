@@ -1,4 +1,14 @@
-function TodoFilters({ filter, onFilterChange, activeCount }) {
+import type { FilterType } from '../types';
+
+const filterTypes: FilterType[] = ['all', 'active', 'completed'];
+
+interface TodoFiltersProps {
+    filter: FilterType;
+    onFilterChange: (filter: FilterType) => void;
+    activeCount: number;
+}
+
+function TodoFilters({ filter, onFilterChange, activeCount }: TodoFiltersProps) {
     return (
         <div style={{
             display: 'flex',
@@ -10,7 +20,7 @@ function TodoFilters({ filter, onFilterChange, activeCount }) {
         }}>
             <span>Осталось задач: {activeCount}</span>
             <div>
-                {['all', 'active', 'completed'].map((filterType) => (
+                {filterTypes.map((filterType) => (
                     <button
                         key={filterType}
                         onClick={() => onFilterChange(filterType)}
